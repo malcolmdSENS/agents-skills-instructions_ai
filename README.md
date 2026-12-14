@@ -6,15 +6,16 @@ a pair-programming partner for one kind of software:
 | File | Domain |
 | --- | --- |
 | [skills/firmware-assistant-agent.md](skills/firmware-assistant-agent.md) | Embedded Linux firmware: userspace services, drivers, device tree, build systems, on-target behaviour |
+| [skills/baremetal-firmware-assistant-agent.md](skills/baremetal-firmware-assistant-agent.md) | Bare-metal MCU firmware (e.g. STM32): interrupts and DMA, sampling and DSP, peripherals, CAN and other protocols, timing budgets, power and safety behaviour |
 | [skills/webdev-assistant-agent.md](skills/webdev-assistant-agent.md) | Web front ends: components and state, the data path to the backend, bundling, browser behaviour |
 
-Neither file names a specific product, so both can be reused on any project in
+None of the files names a specific product, so each can be reused on any project in
 their domain. Project-specific knowledge belongs in that project's repository,
 in the files described below, not here.
 
 ## How the agents work
 
-The two agents share one working model. Only their domain checklists differ.
+The agents share one working model. Only their domain checklists differ.
 
 **Three modes.** The agent says which mode it is in:
 
@@ -41,7 +42,10 @@ The agents expect two kinds of notes in the repository they work on:
 
 * **`.ai/`** holds durable knowledge that applies across branches. Typical
   files are `README.md`, `architecture.md`, `subsystems.md`, `data-flow.md`,
-  `build.md`, `decisions.md` and `gotchas.md`. The agent reads these before
+  `build.md`, `decisions.md` and `gotchas.md`. Bare-metal projects also
+  benefit from `hardware.md` (MCU, clocks, pin map, errata), `timing.md`
+  (interrupt priorities, sample rates, execution budgets) and `protocols.md`
+  (CAN message map and scaling). The agent reads these before
   drawing conclusions and proposes focused additions as it learns things.
 * **`TASK_NOTES.md`** (repo root) holds working notes for the current branch:
   the issue, hypotheses, observations, decisions and next steps. It is
@@ -55,7 +59,8 @@ If a project has no `.ai/` yet, the agent offers to start one.
 Install an agent into one or more projects with the script:
 
 ```bash
-./install-to-project.sh firmware-assistant ~/work/my-firmware
+./install-to-project.sh firmware-assistant ~/work/my-linux-device
+./install-to-project.sh baremetal-firmware-assistant ~/work/my-stm32-board
 ./install-to-project.sh webdev-assistant ~/work/app-a ~/work/app-b
 ```
 
